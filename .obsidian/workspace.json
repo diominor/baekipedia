@@ -4,15 +4,19 @@
     "type": "split",
     "children": [
       {
-        "id": "697c0bf58cdbb650",
+        "id": "5532b36baa196f7c",
         "type": "tabs",
         "children": [
           {
-            "id": "36af5e190a89d34e",
+            "id": "757a6733171be6cc",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {}
+              "type": "markdown",
+              "state": {
+                "file": "company_analysis/두산퓨얼셀_240620.md",
+                "mode": "source",
+                "source": false
+              }
             }
           }
         ]
@@ -81,6 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
+                "file": "company_analysis/두산퓨얼셀_240620.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -97,6 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
+                "file": "company_analysis/두산퓨얼셀_240620.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -118,7 +124,9 @@
             "type": "leaf",
             "state": {
               "type": "outline",
-              "state": {}
+              "state": {
+                "file": "company_analysis/두산퓨얼셀_240620.md"
+              }
             }
           },
           {
@@ -134,8 +142,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -147,12 +154,18 @@
       "command-palette:Open command palette": false
     }
   },
-  "active": "1c7e99577a327577",
+  "active": "757a6733171be6cc",
   "lastOpenFiles": [
-    "company_analysis/GS_240620.md",
-    "company_analysis/ChatGPT Pompt.md",
+    "company_analysis/Company Analysis Format 1 1.md",
+    "company_analysis/두산퓨얼셀_240620.md",
+    "company_analysis/E1_240620.md",
+    "company_analysis/한국가스공사_240620.md",
+    "company_analysis/S-Oil_240620.md",
+    "company_analysis/SK이노베이션_240620.md",
     "company_analysis/Company Analysis Format.md",
     "company_analysis/HMM_240620.md",
+    "company_analysis/GS_240620.md",
+    "company_analysis/ChatGPT Pompt.md",
     "company_analysis",
     "Untitled.canvas"
   ]
