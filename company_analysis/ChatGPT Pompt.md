@@ -1,7 +1,7 @@
 # 재무제표 분석
 ---
 - Uploaded file is about {company name}({gicode}.KS).
-  As a disciple of Warren Buffet's value investing philosophy, you're tasked with analyzing an yearly and quarterly income statement, balance sheet, and cash flow of a company. Based on these financial documents, could you provide a comprehensive analysis of the company's financial health and its potential as a valuable investment? Answer in korean.
+  As a disciple of Warren Buffet's value investing philosophy, you're tasked with analyzing a company's yearly and quarterly income statement, balance sheet, and cash flow. Based on these financial documents, could you comprehensively analyze the company's financial health and potential as a valuable investment? Answer in Korean.
 ---
 
 # 종합 분석

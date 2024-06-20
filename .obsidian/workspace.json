@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "company_analysis/두산퓨얼셀_240620.md",
+                "file": "company_analysis/E1_240620.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "company_analysis/두산퓨얼셀_240620.md",
+                "file": "company_analysis/E1_240620.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "company_analysis/두산퓨얼셀_240620.md",
+                "file": "company_analysis/E1_240620.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "company_analysis/두산퓨얼셀_240620.md"
+                "file": "company_analysis/E1_240620.md"
               }
             }
           },
@@ -142,7 +142,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -156,16 +157,16 @@
   },
   "active": "757a6733171be6cc",
   "lastOpenFiles": [
-    "company_analysis/Company Analysis Format 1 1.md",
-    "company_analysis/두산퓨얼셀_240620.md",
-    "company_analysis/E1_240620.md",
-    "company_analysis/한국가스공사_240620.md",
     "company_analysis/S-Oil_240620.md",
-    "company_analysis/SK이노베이션_240620.md",
-    "company_analysis/Company Analysis Format.md",
     "company_analysis/HMM_240620.md",
     "company_analysis/GS_240620.md",
+    "company_analysis/E1_240620.md",
+    "company_analysis/한국가스공사_240620.md",
+    "company_analysis/에스퓨얼셀_240620.md",
+    "company_analysis/두산퓨얼셀_240620.md",
     "company_analysis/ChatGPT Pompt.md",
+    "company_analysis/SK이노베이션_240620.md",
+    "company_analysis/Company Analysis Format.md",
     "company_analysis",
     "Untitled.canvas"
   ]
