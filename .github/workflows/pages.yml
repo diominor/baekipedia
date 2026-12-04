@@ -1,0 +1,59 @@
+name: 페이지 배포
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 받기
+        uses: actions/checkout@v4
+
+      - name: Node 준비
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Quartz v4.5.2 받기
+        run: git clone --depth 1 --branch v4.5.2 https://github.com/jackyzha0/quartz.git "${{ runner.temp }}/quartz"
+
+      - name: 노트 복사
+        run: bash .site/sync-content.sh "${{ runner.temp }}/quartz"
+
+      - name: 사이트 빌드
+        working-directory: ${{ runner.temp }}/quartz
+        run: npm ci && npx quartz build
+
+      - name: 제외 확인
+        run: bash .site/verify-output.sh "${{ runner.temp }}/quartz/public"
+
+      - name: Pages 설정
+        uses: actions/configure-pages@v5
+
+      - name: 페이지 아티팩트 올리기
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/quartz/public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: GitHub Pages에 배포
+        id: deployment
+        uses: actions/deploy-pages@v4
