@@ -2,12 +2,12 @@
 
 - 기록일: 2026-11-30
 - 출처: Timothée Darcet, Maxime Oquab, Julien Mairal, Piotr Bojanowski. Vision Transformers Need Registers. arXiv:2309.16588. https://arxiv.org/abs/2309.16588
-- 관련: [[Vision Transformers Need Registers]] [[고노름 아티팩트 토큰]]
+- 관련: [[01 Vision Transformers Need Registers|Vision Transformers Need Registers]] [[02 고노름 아티팩트 토큰|고노름 아티팩트 토큰]]
 - 태그: #AI논문 #ViT #트랜스포머
 
 register 토큰은 이미지와 무관하게 비전 트랜스포머 입력에 붙이는 학습 가능한 토큰이다. 모델이 내부 계산을 적어 둘 자리를 패치 밖에 마련하려고 넣는다. 출력에서는 버리고, CLS 토큰과 패치 토큰만 이미지 표현으로 쓴다.
 
-이 토큰이 필요한 이유는 [[고노름 아티팩트 토큰]]에 있다. 큰 모델이 정보가 적은 배경 패치를 그 용도로 다시 쓰기 때문이다. 논문의 전체 실험은 [[Vision Transformers Need Registers]]에 있다.
+이 토큰이 필요한 이유는 [[02 고노름 아티팩트 토큰|고노름 아티팩트 토큰]]에 있다. 큰 모델이 정보가 적은 배경 패치를 그 용도로 다시 쓰기 때문이다. 논문의 전체 실험은 [[01 Vision Transformers Need Registers|Vision Transformers Need Registers]]에 있다.
 
 ## 넣는 위치
 
@@ -30,3 +30,5 @@ Aircraft에서 토큰 종류별로 선형 분류를 하면, 이상치 패치가 
 마지막 층의 평균 어텐션에서 register는 CLS처럼 넓은 영역을 본다. 패치 토큰은 훨씬 국소적이다. register끼리도 차이가 있어, 어떤 것은 가장자리, 어떤 것은 위쪽을 더 본다 (그림 16). 개별 이미지에서는 서로 다른 물체를 보기도 한다 (그림 9).
 
 밀집 예측과 LOST 물체 발견 숫자는 요약 노트의 표 2, 표 3에 있다. OpenCLIP의 LOST는 register를 넣으면 조금 낮아진다.
+
+이전: [[02 고노름 아티팩트 토큰|고노름 아티팩트 토큰]]

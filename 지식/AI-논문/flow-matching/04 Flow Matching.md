@@ -2,14 +2,14 @@
 
 - 기록일: 2026-12-03
 - 출처: Yaron Lipman, Ricky T. Q. Chen, Heli Ben-Hamu, Maximilian Nickel, Matt Le. Flow Matching for Generative Modeling. arXiv:2210.02747, 2022-10-06 (v2 2023-02-08). https://arxiv.org/abs/2210.02747
-- 관련: [[흐름 매칭 개요]] [[FFJORD]] [[Rectified Flow]] [[OT-CFM]] [[확률적 보간, 흐름과 확산의 통합]] [[Flow Matching 가이드]]
+- 관련: [[01 흐름 매칭 개요|흐름 매칭 개요]] [[03 FFJORD|FFJORD]] [[05 Rectified Flow|Rectified Flow]] [[08 OT-CFM|OT-CFM]] [[07 확률적 보간, 흐름과 확산의 통합|확률적 보간, 흐름과 확산의 통합]] [[09 Flow Matching 가이드|Flow Matching 가이드]]
 - 태그: #AI논문 #흐름매칭 #CFM
 
 연속 정규화 흐름의 벡터장을, ODE를 풀지 않고, 조건부 경로의 속도로 회귀해 배운다. 조건부 손실과 전체 손실은 매개변수 기울기가 같다.
 
 ## 문제
 
-[[FFJORD]]의 최대가능도는 학습마다 ODE를 시뮬레이션한다. 확산은 시뮬레이션 없이 크지만, 경로가 단순 확산에 묶여 샘플링이 길다. 논문은 임의의 확률 경로를 만드는 벡터장을 회귀로 맞추고 싶다.
+[[03 FFJORD|FFJORD]]의 최대가능도는 학습마다 ODE를 시뮬레이션한다. 확산은 시뮬레이션 없이 크지만, 경로가 단순 확산에 묶여 샘플링이 길다. 논문은 임의의 확률 경로를 만드는 벡터장을 회귀로 맞추고 싶다.
 
 ## 흐름
 
@@ -73,10 +73,12 @@ $$\mathcal{L}_{\mathrm{CFM}}(\theta)=\mathbb{E}_{t,q(x_1),p(x_0)}\big\|v_t(\psi_
 
 ## 한계와 뒤
 
-조건부 쌍은 노이즈와 데이터를 독립으로 잇는 쪽에 가깝다. 그 짝을 최적수송으로 바꾸는 것이 [[OT-CFM]]이다. 직선을 결합 쪽에서 두고 정류를 반복하는 것이 [[Rectified Flow]]다. 설계 선택과 코드는 [[Flow Matching 가이드]]에 모인다.
+조건부 쌍은 노이즈와 데이터를 독립으로 잇는 쪽에 가깝다. 그 짝을 최적수송으로 바꾸는 것이 [[08 OT-CFM|OT-CFM]]이다. 직선을 결합 쪽에서 두고 정류를 반복하는 것이 [[05 Rectified Flow|Rectified Flow]]다. 설계 선택과 코드는 [[09 Flow Matching 가이드|Flow Matching 가이드]]에 모인다.
 
 ## 내 말로 다시 설명하기
 
 1. FM과 CFM은 무엇이 다른가? FM은 주변 벡터장 $u_t(x)$에 회귀한다. CFM은 표본 $x_1$이 주어졌을 때의 $u_t(x\mid x_1)$에 회귀한다.
 2. 왜 기울기가 같은가? $u_t(x)$가 조건부 벡터장의 사후 평균이고, $p_t>0$이면 두 제곱 손실이 $\theta$에 무관한 상수만큼만 다르기 때문이다. 정리 2다.
 3. 최적수송 경로의 속도는 왜 단순한가? $\psi_t$가 $x_0$와 $x_1$의 선형 보간이라, 시간 미분이 $x_1-(1-\sigma_{\min})x_0$로 시간에 대해 상수다.
+
+이전: [[03 FFJORD|FFJORD]] · 다음: [[05 Rectified Flow|Rectified Flow]]

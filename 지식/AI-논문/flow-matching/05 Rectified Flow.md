@@ -2,7 +2,7 @@
 
 - 기록일: 2026-12-03
 - 출처: Xingchao Liu, Chengyue Gong, Qiang Liu. Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow. arXiv:2209.03003, 2022-09-07. https://arxiv.org/abs/2209.03003
-- 관련: [[흐름 매칭 개요]] [[Flow Matching]] [[OT-CFM]] [[확률적 보간, 흐름과 확산의 통합]] [[Rectified Flow를 키운 트랜스포머]]
+- 관련: [[01 흐름 매칭 개요|흐름 매칭 개요]] [[04 Flow Matching|Flow Matching]] [[08 OT-CFM|OT-CFM]] [[07 확률적 보간, 흐름과 확산의 통합|확률적 보간, 흐름과 확산의 통합]] [[12 Rectified Flow를 키운 트랜스포머|Rectified Flow를 키운 트랜스포머]]
 - 태그: #AI논문 #RectifiedFlow #생성모델
 
 두 분포에서 뽑은 점을 직선으로 잇고, 그 방향 $X_1-X_0$을 회귀해 ODE를 만든다. 그 ODE의 양 끝을 다시 짝으로 쓰면 경로가 더 곧아진다.
@@ -51,7 +51,7 @@ $$\min_{k\in\{0,\ldots,K\}} S(\boldsymbol{Z}^k)\le \frac{\mathbb{E}\|X_1-X_0\|^2
 
 ## 한계와 뒤
 
-독립 짝의 직선은 교차가 많다. 짝 자체를 수송 비용으로 고르는 쪽이 [[OT-CFM]]이다. 이미지에서 이 공식을 트랜스포머로 키운 것이 [[Rectified Flow를 키운 트랜스포머]]다. [[Flow Matching]]의 최적수송 조건부 경로도 직선이지만, 노이즈를 $\sigma_{\min}$까지 남기는 등 식이 꼭 같지는 않다.
+독립 짝의 직선은 교차가 많다. 짝 자체를 수송 비용으로 고르는 쪽이 [[08 OT-CFM|OT-CFM]]이다. 이미지에서 이 공식을 트랜스포머로 키운 것이 [[12 Rectified Flow를 키운 트랜스포머|Rectified Flow를 키운 트랜스포머]]다. [[04 Flow Matching|Flow Matching]]의 최적수송 조건부 경로도 직선이지만, 노이즈를 $\sigma_{\min}$까지 남기는 등 식이 꼭 같지는 않다.
 
 이미지 생성·변환·도메인 적응에서 잘 된다는 것은 논문의 실험 주장이다. 표의 숫자는 여기 적지 않는다.
 
@@ -60,3 +60,5 @@ $$\min_{k\in\{0,\ldots,K\}} S(\boldsymbol{Z}^k)\le \frac{\mathbb{E}\|X_1-X_0\|^2
 1. 회귀 목표는 뭔가? 보간점 $X_t$에서 본 $X_1-X_0$이다. 시간에 대해 상수인 방향이다.
 2. 왜 ODE로 바꿔야 하나? 선형 보간의 미분은 도착점 $X_1$을 알아야 해서, 생성 때 쓸 수 없다. $v(Z_t,t)$는 현재 위치만 본다.
 3. reflow는 무엇을 반복하나? 배운 ODE의 양 끝 $(Z_0,Z_1)$을 새 짝으로 두고, 다시 직선 회귀를 한다. 정리 3.7은 그 곧음의 최솟값이 $1/K$로 줄어든다고 말한다.
+
+이전: [[04 Flow Matching|Flow Matching]] · 다음: [[06 확률적 보간|확률적 보간]]
