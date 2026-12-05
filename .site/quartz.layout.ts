@@ -35,10 +35,10 @@ export const defaultContentPageLayout: PageLayout = {
         { Component: Component.ReaderMode() },
       ],
     }),
-    Component.Explorer(),
+    Component.Explorer({ folderDefaultState: "collapsed" }),
   ],
   right: [
-    Component.Graph(),
+    Component.Graph({ localGraph: { depth: 1 } }),
     Component.DesktopOnly(Component.TableOfContents()),
     Component.Backlinks(),
   ],

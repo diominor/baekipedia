@@ -43,15 +43,23 @@ if [[ ! -f "${DEST}/content/홈.md" ]]; then
   exit 1
 fi
 
-# 사이트 첫 화면은 index.md 다. [[홈]] 은 별칭으로 같은 페이지를 가리킨다.
-{
-  printf '%s\n' '---' 'aliases:' '  - 홈' '---' ''
-  cat "${DEST}/content/홈.md"
-} > "${DEST}/content/index.md"
+# 사이트 첫 화면은 index.md 다. 탭 제목은 홈이고, [[홈]] 은 별칭으로 같은 페이지를 가리킨다.
+# Quartz는 frontmatter title을 본문 제목으로도 그리므로, 앞의 `# 홈` 은 생성본에서만 뺀다.
+python3 - "${DEST}/content/홈.md" "${DEST}/content/index.md" << 'PY'
+import sys
+
+source, target = sys.argv[1], sys.argv[2]
+body = open(source, encoding="utf-8").read()
+if body.startswith("# 홈\n"):
+    body = body[len("# 홈\n") :].lstrip("\n")
+front = "---\ntitle: 홈\naliases:\n  - 홈\n---\n\n"
+open(target, "w", encoding="utf-8").write(front + body)
+PY
 rm -f "${DEST}/content/홈.md"
 
 cp "${ROOT}/.site/quartz.config.ts" "${DEST}/quartz.config.ts"
 cp "${ROOT}/.site/quartz.layout.ts" "${DEST}/quartz.layout.ts"
+cp "${ROOT}/.site/custom.scss" "${DEST}/quartz/styles/custom.scss"
 
 if find "${DEST}/content" \( -name 'company_analysis' -o -name '.obsidian' \) -print | grep -q .; then
   echo "제외해야 할 폴더가 content에 들어갔습니다." >&2

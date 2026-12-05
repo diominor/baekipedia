@@ -1,0 +1,51 @@
+@use "./base.scss";
+
+body {
+  line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.center article {
+  max-width: 720px;
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.page-title {
+  font-size: 1.6rem;
+  letter-spacing: -0.03em;
+}
+
+/* 내부 링크: 배경 상자 대신 얇은 밑줄 */
+a.internal {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--secondary) 35%, transparent);
+}
+
+a.internal:hover {
+  border-bottom-color: var(--secondary);
+}
+
+/* 코드, 인용, 콜아웃 모서리 */
+pre, code, .callout {
+  border-radius: 6px;
+}
+
+blockquote {
+  border-left: 3px solid var(--lightgray);
+  color: var(--darkgray);
+}
+
+/* 사이드바 섹션 제목을 작고 조용하게 */
+.right h3, .left .explorer h2 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gray);
+}
