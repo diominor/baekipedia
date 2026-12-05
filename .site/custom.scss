@@ -207,7 +207,8 @@ table {
   }
 }
 
-// 노트마다 첫 줄에 파일 이름과 같은 '# 제목' 이 있어 ArticleTitle 과 겹친다. 본문 쪽 첫 h1 은 숨긴다.
-.page > #quartz-body .center article > h1:first-child {
+// 노트마다 첫 줄에 파일 이름과 같은 '# 제목' 이 있어 ArticleTitle 과 겹친다.
+// 제목 컴포넌트가 있는 페이지만 본문 첫 h1 을 숨긴다. 404 는 그 h1 이 유일한 제목이다.
+.page > #quartz-body .center:has(.article-title) article > h1:first-child {
   display: none;
 }
