@@ -1,0 +1,435 @@
+// 이북 리더 껍데기: 상단 바, 서랍(목차/탐색), 아래 상태 줄.
+// 레이아웃(사이드바 없애기, 본문 한 단)은 custom.scss 에 있다. base.scss 보다 뒤에 와야 이기기 때문이다.
+@use "../../styles/variables.scss" as *;
+
+:root {
+  --ebook-bar-h: 52px;
+  --ebook-status-h: 34px;
+  --ebook-drawer-w: min(360px, 86vw);
+  --ebook-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ebook-scrim: rgba(28, 24, 18, 0.32);
+}
+:root[saved-theme="dark"] {
+  --ebook-scrim: rgba(0, 0, 0, 0.6);
+}
+
+.ebook-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--darkgray);
+  cursor: pointer;
+  & svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+  &:hover {
+    background: var(--lightgray);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: 1px;
+  }
+}
+
+// ── 상단 바 ──────────────────────────────────────────────
+// 주의: 바에 transform / backdrop-filter / filter 를 쓰지 않는다.
+// Quartz 검색창(.search-container, position: fixed)이 바 안에 있어서, 그런 속성이 있으면 검색창이 바 크기로 갇힌다.
+.ebook-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  height: var(--ebook-bar-h);
+  box-sizing: border-box;
+  margin: 0; // Quartz base 의 header { margin: 2rem 0 } 을 지운다
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 max(0.75rem, env(safe-area-inset-right)) 0 max(0.75rem, env(safe-area-inset-left));
+  background: var(--light);
+  border-bottom: 1px solid var(--lightgray);
+  font-family: var(--headerFont);
+  transition: top 0.25s var(--ebook-ease);
+}
+:root[data-ebook-bar="hidden"] .ebook-bar {
+  top: calc(-1 * var(--ebook-bar-h) - 2px);
+}
+.ebook-title {
+  font-family: var(--titleFont, var(--headerFont));
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--dark);
+  background: none !important;
+  border: none !important;
+  padding: 0 0.25rem;
+  white-space: nowrap;
+}
+.ebook-running {
+  min-width: 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--gray);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ebook-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+
+  // Quartz 검색 버튼을 바에 맞게
+  & .search {
+    min-width: 0;
+    max-width: none;
+    flex-grow: 0;
+  }
+  & .search > .search-button {
+    height: 34px;
+    border: 1px solid var(--lightgray);
+    border-radius: 999px;
+    padding: 0 0.9rem 0 0.1rem;
+    font-family: var(--headerFont);
+    font-size: 0.85rem;
+    & svg {
+      width: 15px;
+      min-width: 15px;
+    }
+  }
+  & .darkmode {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    &:hover {
+      background: var(--lightgray);
+    }
+    & svg {
+      width: 18px;
+      height: 18px;
+      left: 9px;
+      top: 9px;
+    }
+  }
+}
+
+// ── 서랍 ────────────────────────────────────────────────
+.ebook-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background: var(--ebook-scrim);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.ebook-drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 70;
+  width: var(--ebook-drawer-w);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  background: var(--light);
+  border-right: 1px solid var(--lightgray);
+  box-shadow: 0 0 48px rgba(0, 0, 0, 0.18);
+  font-family: var(--headerFont);
+  transform: translateX(calc(-100% - 60px));
+  visibility: hidden;
+  transition:
+    transform 0.3s var(--ebook-ease),
+    visibility 0s linear 0.3s;
+  padding-top: env(safe-area-inset-top);
+}
+:root[data-ebook-drawer="open"] {
+  overflow: hidden;
+  & .ebook-scrim {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  & .ebook-drawer {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.3s var(--ebook-ease);
+  }
+}
+.ebook-drawer-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.1rem 0.75rem 0.9rem 1.25rem;
+}
+.ebook-drawer-book {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+.ebook-drawer-site {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--gray);
+  background: none !important;
+  border: none !important;
+  padding: 0;
+  font-weight: 600;
+  &:hover {
+    color: var(--secondary);
+  }
+}
+.ebook-drawer-chapter {
+  font-size: 1.05rem;
+  line-height: 1.4;
+  color: var(--dark);
+}
+.ebook-tabs {
+  display: flex;
+  gap: 1.25rem;
+  padding: 0 1.25rem;
+  border-bottom: 1px solid var(--lightgray);
+}
+.ebook-tab {
+  position: relative;
+  padding: 0.6rem 0;
+  border: none;
+  background: none;
+  font-family: var(--headerFont);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gray);
+  cursor: pointer;
+  &[aria-selected="true"] {
+    color: var(--dark);
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--secondary);
+    }
+  }
+  &:focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: 2px;
+  }
+}
+.ebook-panel {
+  display: none;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.75rem 1.25rem 2rem;
+}
+:root[data-ebook-tab="toc"] .ebook-panel[data-panel="toc"],
+:root[data-ebook-tab="explorer"] .ebook-panel[data-panel="explorer"] {
+  display: block;
+}
+.ebook-empty {
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+
+// 서랍 안 Quartz 목차: 접기 버튼은 탭이 대신하므로 숨기고, 항목은 또렷하게
+.ebook-drawer .toc {
+  display: block;
+  overflow: visible;
+  & > .toc-header {
+    display: none;
+  }
+  & ul.toc-content,
+  & ul.toc-content.collapsed {
+    display: block;
+    max-height: none;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    visibility: visible;
+    opacity: 1;
+  }
+  & ul.toc-content > li > a {
+    display: block;
+    padding: 0.4rem 0.6rem;
+    margin-left: -0.6rem;
+    border-radius: 6px;
+    border: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--darkgray);
+    opacity: 1;
+    &:hover {
+      background: var(--highlight);
+      color: var(--dark);
+    }
+    &.ebook-here {
+      color: var(--secondary);
+      font-weight: 700;
+      background: var(--highlight);
+    }
+  }
+  & ul.toc-content > li.depth-0 > a,
+  & ul.toc-content > li.depth-1 > a {
+    color: var(--dark);
+  }
+}
+
+// 서랍 안 Quartz 탐색기: 모바일 전용 전체 화면 동작을 끄고 목록만 보인다
+.ebook-drawer .explorer {
+  display: block;
+  flex: none !important;
+  height: auto;
+  overflow: visible;
+  margin: 0;
+  order: 0;
+  & > button.mobile-explorer,
+  & > button.desktop-explorer {
+    display: none !important;
+  }
+  & .explorer-content,
+  &.collapsed .explorer-content {
+    display: block !important;
+    position: static !important;
+    transform: none !important;
+    visibility: visible !important;
+    width: auto;
+    max-width: none;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+  & ul.explorer-ul {
+    max-height: none;
+    overflow: visible;
+  }
+  & li {
+    line-height: 1.5;
+    margin: 0.15rem 0;
+  }
+  & li > a {
+    font-size: 0.92rem;
+    border: none;
+  }
+}
+
+// ── 아래 상태 줄 ─────────────────────────────────────────
+.ebook-status {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  background: var(--light);
+  font-family: var(--headerFont);
+  font-size: 0.72rem;
+  color: var(--gray);
+  padding-bottom: env(safe-area-inset-bottom);
+  font-variant-numeric: tabular-nums;
+}
+.ebook-progress {
+  height: 2px;
+  background: var(--lightgray);
+  overflow: hidden;
+}
+.ebook-progress-fill {
+  display: block;
+  height: 100%;
+  background: var(--secondary);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+.ebook-status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  max-width: var(--ebook-measure, 42rem);
+  margin: 0 auto;
+  padding: 0.5rem 1.5rem;
+  line-height: 1.3;
+}
+.ebook-status-chapter {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ebook-status-pages {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+// ── 모바일 ───────────────────────────────────────────────
+@media all and ($mobile) {
+  :root {
+    --ebook-bar-h: 48px;
+  }
+  .ebook-bar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.25rem;
+    padding: 0 0.4rem;
+  }
+  .ebook-title {
+    display: none;
+  }
+  .ebook-running {
+    text-align: left;
+    color: var(--darkgray);
+    font-size: 0.85rem;
+  }
+  .ebook-actions .search > .search-button {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    justify-content: center;
+    & > p {
+      display: none;
+    }
+    & svg {
+      margin: 0;
+      width: 17px;
+      min-width: 17px;
+    }
+  }
+  .ebook-status-row {
+    padding: 0.45rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ebook-bar,
+  .ebook-drawer,
+  .ebook-scrim {
+    transition: none !important;
+  }
+}
+
+// 숨긴 제목 h1 아래 단계부터 목차가 시작하므로 한 단계 당겨 쓴다
+.ebook-drawer .toc li[hidden] ~ li.depth-1 {
+  padding-left: 0;
+}
+.ebook-drawer .toc li[hidden] ~ li.depth-2 {
+  padding-left: 1rem;
+}
+.ebook-drawer .toc li[hidden] ~ li.depth-3 {
+  padding-left: 2rem;
+}
