@@ -60,6 +60,14 @@ rm -f "${DEST}/content/홈.md"
 cp "${ROOT}/.site/quartz.config.ts" "${DEST}/quartz.config.ts"
 cp "${ROOT}/.site/quartz.layout.ts" "${DEST}/quartz.layout.ts"
 cp "${ROOT}/.site/custom.scss" "${DEST}/quartz/styles/custom.scss"
+mkdir -p "${DEST}/quartz/components/scripts" "${DEST}/quartz/components/styles"
+cp "${ROOT}/.site/quartz/components/BookTurn.tsx" "${DEST}/quartz/components/BookTurn.tsx"
+cp "${ROOT}/.site/quartz/components/scripts/bookturn.inline.ts" "${DEST}/quartz/components/scripts/bookturn.inline.ts"
+cp "${ROOT}/.site/quartz/components/styles/bookturn.scss" "${DEST}/quartz/components/styles/bookturn.scss"
+INDEX="${DEST}/quartz/components/index.ts"
+if ! grep -q 'BookTurn' "$INDEX"; then
+  printf '\nexport { default as BookTurn } from "./BookTurn"\n' >> "$INDEX"
+fi
 
 if find "${DEST}/content" \( -name 'company_analysis' -o -name '.obsidian' \) -print | grep -q .; then
   echo "제외해야 할 폴더가 content에 들어갔습니다." >&2
