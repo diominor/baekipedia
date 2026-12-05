@@ -1,51 +1,214 @@
 @use "./base.scss";
+@use "./variables.scss" as *;
+
+// ─────────────────────────────────────────────────────────
+// baekipedia 이북 리더 (Quartz v4.5.2)
+// 화면 전체가 한 쪽이다. 종이 카드도, 책상 색도 없다.
+// 사이드바는 없애고, 상단 바·서랍·상태 줄(EbookReader)로 옮겼다.
+// ─────────────────────────────────────────────────────────
+
+:root {
+  --ebook-measure: 42rem; // 본문 폭(약 672px). 18px 명조로 한 줄 34~38자
+}
+
+html {
+  scroll-padding-top: calc(var(--ebook-bar-h, 52px) + 20px);
+}
 
 body {
-  line-height: 1.75;
+  font-size: 18px;
+  line-height: 1.85;
   word-break: keep-all;
   overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-.center article {
-  max-width: 720px;
+// ── 3단 그리드를 한 단으로 ────────────────────────────────
+.page {
+  max-width: none;
+}
+.page > #quartz-body {
+  display: block;
+  box-sizing: border-box;
+  padding: calc(var(--ebook-bar-h, 52px) + 3rem) 1.5rem calc(var(--ebook-status-h, 34px) + 2.5rem);
+  margin: 0;
+}
+.page > #quartz-body .sidebar.left {
+  display: contents;
+}
+.page > #quartz-body .sidebar.right {
+  display: none;
+}
+.page > #quartz-body .center,
+.page > #quartz-body > footer {
+  min-width: 0;
+  width: auto;
+  max-width: var(--ebook-measure);
+  margin-left: auto;
+  margin-right: auto;
+}
+// Quartz 가 본문과 afterBody 사이에 넣는 선. 장 끝 표시(ChapterEnd)가 대신한다.
+.page > #quartz-body .center > hr {
+  display: none;
+}
+// 탐색기가 남기는 모바일 스크롤 잠금은 서랍에서는 필요 없다
+html.mobile-no-scroll {
+  overscroll-behavior: auto;
 }
 
-h1, h2, h3, h4 {
-  letter-spacing: -0.02em;
+// ── 장 첫머리 ───────────────────────────────────────────
+.page > #quartz-body .page-header {
+  margin: 0 0 2.25rem;
+  padding: 0;
+}
+.page-header .breadcrumb-container {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  font-family: var(--headerFont);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  gap: 0.35rem;
+  & a {
+    color: var(--gray);
+    font-weight: 500;
+    border: none;
+  }
+  & p {
+    color: var(--gray);
+  }
+}
+.page-header h1.article-title {
+  font-family: var(--headerFont);
+  font-size: 2.1rem;
+  line-height: 1.3;
+  letter-spacing: -0.035em;
   font-weight: 700;
+  color: var(--dark);
+  margin: 0 0 0.75rem;
+}
+.page-header .content-meta {
+  font-family: var(--headerFont);
+  font-size: 0.8rem;
+  color: var(--gray);
+  margin: 0;
+}
+.page-header .tags {
+  margin: 0.75rem 0 0;
 }
 
-.page-title {
-  font-size: 1.6rem;
-  letter-spacing: -0.03em;
+// ── 본문(명조) ──────────────────────────────────────────
+article {
+  font-family: var(--bodyFont);
+  color: var(--darkgray);
+}
+article p,
+article li {
+  line-height: 1.85;
+}
+article p {
+  margin: 0 0 1.15em;
+}
+article :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--headerFont);
+  color: var(--dark);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+  scroll-margin-top: calc(var(--ebook-bar-h, 52px) + 20px);
+}
+article h2 {
+  font-size: 1.45rem;
+  margin: 2.8em 0 0.9em;
+}
+article h3 {
+  font-size: 1.18rem;
+  margin: 2.2em 0 0.7em;
+}
+article h4 {
+  font-size: 1.02rem;
+  margin: 1.8em 0 0.6em;
+}
+article ul,
+article ol {
+  padding-left: 1.4em;
+}
+article li + li {
+  margin-top: 0.25em;
 }
 
-/* 내부 링크: 배경 상자 대신 얇은 밑줄 */
+// 링크: 배경 상자 대신 얇은 밑줄
 a.internal {
   background-color: transparent;
   padding: 0;
   border-radius: 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--secondary) 35%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--secondary) 40%, transparent);
+  line-height: inherit;
 }
-
 a.internal:hover {
   border-bottom-color: var(--secondary);
 }
+article a {
+  font-weight: 500;
+}
 
-/* 코드, 인용, 콜아웃 모서리 */
-pre, code, .callout {
+// 코드는 고정폭 그대로
+pre,
+code,
+.callout {
   border-radius: 6px;
+}
+article pre {
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+article :not(pre) > code {
+  font-size: 0.86em;
 }
 
 blockquote {
-  border-left: 3px solid var(--lightgray);
+  margin: 1.5em 0;
+  padding: 0.1em 0 0.1em 1.1em;
+  border-left: 2px solid var(--secondary);
   color: var(--darkgray);
+  font-style: normal;
 }
 
-/* 사이드바 섹션 제목을 작고 조용하게 */
-.right h3, .left .explorer h2 {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--gray);
+table {
+  font-family: var(--headerFont);
+  font-size: 0.9rem;
+}
+
+// 푸터: 조용하게
+.page > #quartz-body > footer {
+  text-align: center;
+  font-family: var(--headerFont);
+  font-size: 0.75rem;
+  opacity: 0.8;
+  margin-top: 3rem;
+  & ul {
+    justify-content: center;
+  }
+}
+
+// ── 모바일 ───────────────────────────────────────────────
+@media all and ($mobile) {
+  body {
+    font-size: 17px;
+  }
+  .page > #quartz-body {
+    padding: calc(var(--ebook-bar-h, 48px) + 1.75rem) 1.25rem calc(var(--ebook-status-h, 34px) + 2rem);
+  }
+  .page-header h1.article-title {
+    font-size: 1.7rem;
+  }
+  article h2 {
+    font-size: 1.3rem;
+  }
+}
+
+// 노트마다 첫 줄에 파일 이름과 같은 '# 제목' 이 있어 ArticleTitle 과 겹친다.
+// 제목 컴포넌트가 있는 페이지만 본문 첫 h1 을 숨긴다. 404 는 그 h1 이 유일한 제목이다.
+.page > #quartz-body .center:has(.article-title) article > h1:first-child {
+  display: none;
 }

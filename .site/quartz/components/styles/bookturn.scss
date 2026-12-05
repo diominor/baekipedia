@@ -1,71 +1,240 @@
+// 책장 넘김 (교체본)
+// - 평소에는 종이 카드가 없다. 화면 전체가 한 쪽이다.
+// - 넘기는 0.48초 동안에만 .center 뒤에 '종이 한 장'(::after)이 나타나 가장자리와 그림자를 보여 주고 사라진다.
+// - 데스크톱: 책등(왼쪽)을 축으로 3D 회전. 모바일: 3D 없이 옆으로 살짝 밀기. 움직임 줄이기: 0.15초 페이드.
+
 :root {
-  --bp-desk: #F1EEE7;
-  --bp-paper-shadow: 0 1px 2px rgba(40,30,10,.06), 0 12px 32px rgba(40,30,10,.08);
-  --bp-ease: cubic-bezier(.22,.61,.36,1);
+  --bp-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --bp-turn: 480ms;
+  --bp-sheet: var(--light);
+  --bp-edge: rgba(60, 45, 20, 0.14);
+  --bp-sheet-shadow: 0 18px 50px -12px rgba(60, 45, 20, 0.28);
+  --bp-shade: rgba(60, 45, 20, 0.16);
 }
 :root[saved-theme="dark"] {
-  --bp-desk: #111214;
-  --bp-paper-shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 32px rgba(0,0,0,.35);
+  // 어두운 화면에서는 그림자가 보이지 않으므로, 밝은 가장자리 선과 조금 밝은 종이로 한 장을 드러낸다.
+  --bp-sheet: #1d1f23;
+  --bp-edge: rgba(255, 255, 255, 0.16);
+  --bp-sheet-shadow: 0 18px 50px -10px rgba(0, 0, 0, 0.85);
+  --bp-shade: rgba(0, 0, 0, 0.5);
 }
-body { background-color: var(--bp-desk); }
-.center { position: relative; transform-origin: left center; backface-visibility: hidden; }
+
+.center {
+  position: relative;
+  isolation: isolate;
+}
+// 넘길 때 책등 쪽에 지는 음영
 .center::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 1;
-  background: linear-gradient(to right, rgba(0,0,0,.22), rgba(0,0,0,0) 40%);
+  content: "";
+  position: absolute;
+  inset: -2rem -2.5rem;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 2;
+  background: linear-gradient(to right, var(--bp-shade), transparent 45%);
 }
-@media (min-width: 800px) {
-  .center {
-    background-color: var(--light);
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .035 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-    box-shadow: var(--bp-paper-shadow);
-    border-radius: 2px 6px 6px 2px;
-    padding: 2.5rem 3rem;
-    margin: 1.5rem 0 3rem;
-  }
-  .center::after {
-    content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 18px; pointer-events: none;
-    border-radius: 2px 0 0 2px;
-    background: linear-gradient(to right, rgba(0,0,0,.10), rgba(0,0,0,0));
-  }
-  .bp-turn-fwd { animation: bp-turn-fwd 520ms var(--bp-ease) both; }
-  .bp-turn-back { transform-origin: right center; animation: bp-turn-back 520ms var(--bp-ease) both; }
-  .bp-turn-fwd::before, .bp-turn-back::before { animation: bp-shade 520ms ease-out both; }
-  .bp-turn-back::before { background: linear-gradient(to left, rgba(0,0,0,.22), rgba(0,0,0,0) 40%); }
+// 넘길 때만 보이는 종이 한 장
+.center::after {
+  content: "";
+  position: absolute;
+  inset: -2rem -2.5rem;
+  pointer-events: none;
+  opacity: 0;
+  z-index: -1;
+  background: var(--bp-sheet);
+  border-radius: 2px 6px 6px 2px;
+  box-shadow:
+    0 0 0 1px var(--bp-edge),
+    var(--bp-sheet-shadow);
 }
+
+@media (min-width: 801px) {
+  .center.bp-turn-fwd {
+    transform-origin: left center;
+    animation: bp-turn-fwd var(--bp-turn) var(--bp-ease) both;
+  }
+  .center.bp-turn-back {
+    transform-origin: right center;
+    animation: bp-turn-back var(--bp-turn) var(--bp-ease) both;
+  }
+  .center.bp-turn-fwd::before,
+  .center.bp-turn-back::before {
+    animation: bp-shade var(--bp-turn) ease-out both;
+  }
+  .center.bp-turn-back::before {
+    background: linear-gradient(to left, var(--bp-shade), transparent 45%);
+  }
+  .center.bp-turn-fwd::after,
+  .center.bp-turn-back::after {
+    animation: bp-sheet var(--bp-turn) ease-out both;
+  }
+}
+
 @keyframes bp-turn-fwd {
-  from { transform: perspective(1800px) rotateY(-32deg) translateX(3%); opacity: .35; }
-  60% { opacity: 1; }
-  to { transform: none; opacity: 1; }
+  from {
+    transform: perspective(1600px) rotateY(-28deg) translateX(2%);
+    opacity: 0.4;
+  }
+  55% {
+    opacity: 1;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
 }
 @keyframes bp-turn-back {
-  from { transform: perspective(1800px) rotateY(32deg) translateX(-3%); opacity: .35; }
-  60% { opacity: 1; }
-  to { transform: none; opacity: 1; }
+  from {
+    transform: perspective(1600px) rotateY(28deg) translateX(-2%);
+    opacity: 0.4;
+  }
+  55% {
+    opacity: 1;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
 }
-@keyframes bp-shade { from { opacity: 1; } to { opacity: 0; } }
-@media (max-width: 799px) {
-  .bp-turn-fwd { animation: bp-slide-fwd 300ms var(--bp-ease) both; }
-  .bp-turn-back { animation: bp-slide-back 300ms var(--bp-ease) both; }
+@keyframes bp-shade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
-@keyframes bp-slide-fwd { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes bp-slide-back { from { transform: translateX(-24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes bp-sheet {
+  0% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+// 모바일: 3D 없이 옆으로 살짝. 종이·음영 가상 요소는 화면 밖으로 넘쳐 가로 스크롤을 만들므로 끈다.
+@media (max-width: 800px) {
+  .center::before,
+  .center::after {
+    display: none;
+  }
+  .center.bp-turn-fwd {
+    animation: bp-slide-fwd 280ms var(--bp-ease) both;
+  }
+  .center.bp-turn-back {
+    animation: bp-slide-back 280ms var(--bp-ease) both;
+  }
+}
+@keyframes bp-slide-fwd {
+  from {
+    transform: translateX(28px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes bp-slide-back {
+  from {
+    transform: translateX(-28px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+// 첫 방문 표지 (세션당 한 번, 누르면 바로 열림)
 .bp-cover {
-  position: fixed; inset: 0; z-index: 999; display: grid; place-content: center; text-align: center; cursor: pointer;
-  color: #F4F1EA; background: #1F4757; box-shadow: inset 14px 0 0 rgba(0,0,0,.18); transform-origin: left center;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  cursor: pointer;
+  color: #f4f1ea;
+  background: #1f4757;
+  box-shadow: inset 16px 0 0 rgba(0, 0, 0, 0.2);
+  transform-origin: left center;
 }
-.bp-cover-title { font-family: var(--headerFont); font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 700; letter-spacing: -.03em; }
-.bp-cover-sub { margin-top: .5rem; font-size: .95rem; opacity: .75; }
-.bp-cover.open { animation: bp-cover-open 650ms cubic-bezier(.65,0,.35,1) forwards; }
+:root[saved-theme="dark"] .bp-cover {
+  background: #173843;
+}
+.bp-cover-title {
+  font-family: var(--headerFont);
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.bp-cover-rule {
+  width: 2.5rem;
+  height: 1px;
+  margin: 1rem 0 0.8rem;
+  background: currentColor;
+  opacity: 0.5;
+}
+.bp-cover-sub {
+  font-family: var(--bodyFont);
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+.bp-cover.open {
+  animation: bp-cover-open 560ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
 @keyframes bp-cover-open {
-  0% { transform: perspective(2000px) rotateY(0); opacity: 1; }
-  75% { opacity: 1; }
-  100% { transform: perspective(2000px) rotateY(-110deg); opacity: 0; }
+  0% {
+    transform: perspective(2000px) rotateY(0);
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(2000px) rotateY(-100deg);
+    opacity: 0;
+  }
 }
-@media (max-width: 799px) { .bp-cover.open { animation: bp-fade-out 400ms ease-out forwards; } }
-@keyframes bp-fade-out { to { opacity: 0; transform: scale(1.04); } }
+@media (max-width: 800px) {
+  .bp-cover.open {
+    animation: bp-fade-out 360ms ease-out forwards;
+  }
+}
+@keyframes bp-fade-out {
+  to {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+// 움직임 줄이기
 @media (prefers-reduced-motion: reduce) {
-  .bp-turn-fwd, .bp-turn-back { animation: bp-fade 150ms linear both !important; }
-  .center::before { animation: none !important; }
-  .bp-cover { display: none; }
+  .center.bp-turn-fwd,
+  .center.bp-turn-back {
+    animation: bp-fade 150ms linear both !important;
+  }
+  .center.bp-turn-fwd::before,
+  .center.bp-turn-back::before,
+  .center.bp-turn-fwd::after,
+  .center.bp-turn-back::after {
+    animation: none !important;
+  }
+  .bp-cover {
+    display: none;
+  }
 }
-@keyframes bp-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bp-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
